@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Reports | Campus Safety</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/campus-safety.css}" />
+</head>
+<body>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 fw-bold mb-0">My Reported Emergencies</h1>
+        <div class="d-flex gap-2">
+            <a th:href="@{/emergencies/report}" class="btn btn-danger btn-sm">New Report</a>
+            <a th:href="@{/dashboard}" class="btn btn-outline-secondary btn-sm">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Location</th><th>Severity</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="em : ${emergencies}">
+                    <td><a th:href="@{'/emergencies/' + ${em.id}}" th:text="${em.emergencyCode}"></a></td>
+                    <td th:text="${em.title}"></td>
+                    <td th:text="${em.category}"></td>
+                    <td th:text="${em.buildingName + ' / ' + em.floorNumber}"></td>
+                    <td th:text="${em.severity}"></td>
+                    <td th:text="${em.status}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(emergencies)}">
+                    <td colspan="6" class="text-center text-muted py-4">You have not submitted any emergency reports yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.sidebar-navy {
+  background-color: #0f172a;
+  min-height: 100vh;
+}
+
+.sidebar-navy .nav-link {
+  color: #cbd5e1;
+  border-radius: 0.5rem;
+}
+
+.sidebar-navy .nav-link:hover,
+.sidebar-navy .nav-link.active {
+  background-color: #1e293b;
+  color: #ffffff;
+}

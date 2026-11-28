@@ -1,0 +1,6 @@
+{
+  "name": "Campus Emergency & Safety Management System",
+  "description": "University campus emergency reporting, dispatch, response tracking, and safety analytics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
